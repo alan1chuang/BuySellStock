@@ -21,5 +21,38 @@ namespace BuySellStock
             
             return maxProfit;
         }
+
+        public int maxProfit2(int[] prices)
+        {
+            var maxProfit = 0;
+            var sellPoint = 0;
+            var buyPoint = 0;
+            var pricesList = prices.ToList();
+
+            while(sellPoint <= buyPoint)
+            {
+                int buyPrice = pricesList.Min();
+                buyPoint = pricesList.IndexOf(buyPrice);
+
+                int sellPrice = pricesList.Max();
+                sellPoint = pricesList.IndexOf(sellPrice);
+
+
+                if (sellPoint > buyPoint)
+                {
+                    maxProfit = sellPrice - buyPrice;
+                    return maxProfit;
+                }
+                else if(pricesList.Count == 1)
+                {
+                    return 0;
+                }
+                else
+                {
+                    pricesList.Remove(sellPrice);
+                }
+            }
+            return maxProfit;
+        }
     }
 }
